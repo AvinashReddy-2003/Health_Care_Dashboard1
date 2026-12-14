@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealthTrack – Symptom Log</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>HealthTrack</h1>
+  <p class="sub">Log your symptoms and share the trend with your doctor.</p>
+
+  <section class="card">
+    <label for="patient">Patient ID</label>
+    <div class="row">
+      <input id="patient" value="patient-1" maxlength="64" autocomplete="off">
+      <button id="load" type="button" class="secondary">Load</button>
+    </div>
+  </section>
+
+  <div id="banner" role="alert" hidden></div>
+
+  <section class="card">
+    <h2>New entry</h2>
+    <form id="form" novalidate>
+      <label for="desc">Symptom</label>
+      <input id="desc" maxlength="500" placeholder="e.g. Headache" autocomplete="off">
+      <label for="sev">Severity: <output id="sevOut">5</output> / 10</label>
+      <input id="sev" type="range" min="1" max="10" value="5">
+      <button type="submit" id="submit">Log symptom</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Average severity – last 30 days</h2>
+    <div id="chart" aria-label="Severity trend chart"></div>
+  </section>
+
+  <section class="card">
+    <h2>History</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Time</th><th>Symptom</th><th>Severity</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty" class="muted" hidden>No entries yet.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
